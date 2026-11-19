@@ -111,12 +111,11 @@ def ensure_upscaler(
                 f"Failed to download Real-ESRGAN after {_RETRIES} attempts: {last_exc}"
             ) from last_exc
 
-    if SHA256 != "TODO":
-        try:
-            _verify_sha256(zip_path)
-        except FetchError:
-            zip_path.unlink(missing_ok=True)
-            raise
+    try:
+        _verify_sha256(zip_path)
+    except FetchError:
+        zip_path.unlink(missing_ok=True)
+        raise
 
     try:
         _extract_safe(zip_path, target)
